@@ -1,0 +1,442 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		EF7567EC09C02FABCB2DDB19 /* LoopstersDomain in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 3E386E96D41CBB25CA8E57FF /* LoopstersDomain */;
+		};
+		31D5D72C5000A4FB2EE5AD78 /* LoopstersData in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = 2EE5AB40E0EBD1CA5E2EF3AA /* LoopstersData */;
+		};
+		B98E14BD949ED14EB54D0279 /* LoopstersDesign in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = D181191EE6E5BE908E0BC3E9 /* LoopstersDesign */;
+		};
+		064D8D4C975641CA87C1FA9E /* OpenInLoopsters.appex in Embed Foundation Extensions */ = {
+			isa = PBXBuildFile;
+			fileRef = C0855088BC8B4241B1A0B83D /* OpenInLoopsters.appex */;
+			settings = { ATTRIBUTES = (RemoveHeadersOnCopy, ); };
+		};
+		8FD923CD5B9C41B4B28540D0 /* LoopstersDomain in Frameworks */ = {
+			isa = PBXBuildFile;
+			productRef = A430DAD8B9B1491D9C5E2433 /* LoopstersDomain */;
+		};
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		29C9E19570E5440D88EACFD5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9C60CB996BA74C684F10866C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9E4BE1D1B9AF4F40BC81DFA1;
+			remoteInfo = OpenInLoopsters;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		1D70256B73454CFE8AFE1232 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				064D8D4C975641CA87C1FA9E /* OpenInLoopsters.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A8A6CEA9F64441848195E6CA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9E4BE1D1B9AF4F40BC81DFA1 /* OpenInLoopsters */;
+			targetProxy = 29C9E19570E5440D88EACFD5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXFileReference section */
+		BE8F769F52A34D18830660C1 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
+		4887A7F1C484AEE6B311ABB5 /* Loopsters.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = Loopsters.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		C0855088BC8B4241B1A0B83D /* OpenInLoopsters.appex */ = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = OpenInLoopsters.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3E661ABABC3D6BCB6CD089B3 /* App exceptions */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Info.plist, Loopsters.entitlements,);
+			target = D649BC686AA475F868AF8D94 /* Loopsters */;
+		};
+		2CF6C85207F04B21901B760F /* Extension exceptions */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (Info.plist,);
+			target = 9E4BE1D1B9AF4F40BC81DFA1 /* OpenInLoopsters */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		80D08A1B006693B11970AFD2 /* App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3E661ABABC3D6BCB6CD089B3 /* App exceptions */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		8068CEF53D1445E4987DABD0 /* OpenInLoopsters files */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (2CF6C85207F04B21901B760F /* Extension exceptions */,);
+			path = Extensions/OpenInLoopsters;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		76E2DC41E5DCB61EDA27B141 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF7567EC09C02FABCB2DDB19 /* LoopstersDomain in Frameworks */,
+				31D5D72C5000A4FB2EE5AD78 /* LoopstersData in Frameworks */,
+				B98E14BD949ED14EB54D0279 /* LoopstersDesign in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		419D75A1544A48E8A5891BB8 /* Extension Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FD923CD5B9C41B4B28540D0 /* LoopstersDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A575163DAAECE5A401C4A0DB /* Project files */ = {
+			isa = PBXGroup;
+			children = (
+				BE8F769F52A34D18830660C1 /* Base.xcconfig */,
+				80D08A1B006693B11970AFD2 /* App */,
+				8068CEF53D1445E4987DABD0 /* OpenInLoopsters files */,
+				DCD82A42295C299B2A0660E8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DCD82A42295C299B2A0660E8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				4887A7F1C484AEE6B311ABB5 /* Loopsters.app */,
+				C0855088BC8B4241B1A0B83D /* OpenInLoopsters.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D649BC686AA475F868AF8D94 /* Loopsters */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 06AC2A8FE84C4C7810C0C605 /* Target configurations */;
+			buildPhases = (
+				8D079E6B342D1BBED5E57F64 /* Sources */,
+				76E2DC41E5DCB61EDA27B141 /* Frameworks */,
+				03F94352167F656D73C49922 /* Resources */,
+				1D70256B73454CFE8AFE1232 /* Embed Foundation Extensions */,
+			);
+			buildRules = ();
+			dependencies = (
+				A8A6CEA9F64441848195E6CA /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				80D08A1B006693B11970AFD2 /* App */,
+			);
+			name = Loopsters;
+			packageProductDependencies = (
+				3E386E96D41CBB25CA8E57FF /* LoopstersDomain */,
+				2EE5AB40E0EBD1CA5E2EF3AA /* LoopstersData */,
+				D181191EE6E5BE908E0BC3E9 /* LoopstersDesign */,
+			);
+			productName = Loopsters;
+			productReference = 4887A7F1C484AEE6B311ABB5 /* Loopsters.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9E4BE1D1B9AF4F40BC81DFA1 /* OpenInLoopsters */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 861766133696461A82F8CA85 /* Extension configurations */;
+			buildPhases = (
+				9248ACB644294270BCF82397 /* Extension Sources */,
+				419D75A1544A48E8A5891BB8 /* Extension Frameworks */,
+			);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (8068CEF53D1445E4987DABD0 /* OpenInLoopsters files */,);
+			name = OpenInLoopsters;
+			packageProductDependencies = (
+				A430DAD8B9B1491D9C5E2433 /* LoopstersDomain */,
+			);
+			productName = OpenInLoopsters;
+			productReference = C0855088BC8B4241B1A0B83D /* OpenInLoopsters.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9C60CB996BA74C684F10866C /* Project object */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; };
+			buildConfigurationList = CACB21AF4B5514C21B2B7F1A /* Project configurations */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = A575163DAAECE5A401C4A0DB /* Project files */;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DCD82A42295C299B2A0660E8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D649BC686AA475F868AF8D94 /* Loopsters */,
+				9E4BE1D1B9AF4F40BC81DFA1 /* OpenInLoopsters */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		03F94352167F656D73C49922 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8D079E6B342D1BBED5E57F64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9248ACB644294270BCF82397 /* Extension Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		1A650B264829A7DC6660DFCA /* Project Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BE8F769F52A34D18830660C1 /* Base.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+			};
+			name = Debug;
+		};
+		30EC000FCE6353A05FE0C205 /* Project Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BE8F769F52A34D18830660C1 /* Base.xcconfig */;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+			};
+			name = Release;
+		};
+		643DC1FBE722A6DE292E36D8 /* Target Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconBookcloth AppIconPure AppIconCoral";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = loopsters;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				CODE_SIGN_ENTITLEMENTS = App/Loopsters.entitlements;
+				PRODUCT_BUNDLE_IDENTIFIER = com.brandraft.loopsters;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6C5FF25174E901A0E4661E17 /* Target Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = "AppIconBookcloth AppIconPure AppIconCoral";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = loopsters;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.news";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				CODE_SIGN_ENTITLEMENTS = App/Loopsters.entitlements;
+				PRODUCT_BUNDLE_IDENTIFIER = com.brandraft.loopsters;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		4A3C5EEA9FF94D8EA9FFBCEC /* Extension Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Extensions/OpenInLoopsters/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.brandraft.loopsters.open-in;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		60367AB0964C481896B5416A /* Extension Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 6;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Extensions/OpenInLoopsters/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.brandraft.loopsters.open-in;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CACB21AF4B5514C21B2B7F1A /* Project configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1A650B264829A7DC6660DFCA /* Project Debug */,
+				30EC000FCE6353A05FE0C205 /* Project Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		06AC2A8FE84C4C7810C0C605 /* Target configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				643DC1FBE722A6DE292E36D8 /* Target Debug */,
+				6C5FF25174E901A0E4661E17 /* Target Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		861766133696461A82F8CA85 /* Extension configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4A3C5EEA9FF94D8EA9FFBCEC /* Extension Debug */,
+				60367AB0964C481896B5416A /* Extension Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LoopstersKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3E386E96D41CBB25CA8E57FF /* LoopstersDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */;
+			productName = LoopstersDomain;
+		};
+		2EE5AB40E0EBD1CA5E2EF3AA /* LoopstersData */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */;
+			productName = LoopstersData;
+		};
+		D181191EE6E5BE908E0BC3E9 /* LoopstersDesign */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */;
+			productName = LoopstersDesign;
+		};
+		A430DAD8B9B1491D9C5E2433 /* LoopstersDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 3EAAFB38F6A54EAFF01D0B45 /* LoopstersKit */;
+			productName = LoopstersDomain;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 9C60CB996BA74C684F10866C /* Project object */;
+}

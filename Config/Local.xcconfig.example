@@ -1,0 +1,2 @@
+// Copy to Local.xcconfig to sign builds with your Apple Developer team.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID

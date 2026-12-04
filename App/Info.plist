@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>IBMPlexMono-Regular.ttf</string>
+		<string>InstrumentSerif-Italic.ttf</string>
+		<string>InstrumentSerif-Regular.ttf</string>
+		<string>Newsreader-Italic-Variable.ttf</string>
+		<string>Newsreader-Variable.ttf</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.brandraft.loopsters</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>loopsters</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>
