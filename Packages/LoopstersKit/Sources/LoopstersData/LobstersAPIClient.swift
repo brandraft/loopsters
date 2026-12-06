@@ -48,14 +48,24 @@ public final class LobstersAPIClient: LobstersServiceProtocol, Sendable {
         return stories.map(\.model)
     }
 
-    public func searchStories(query: String, page: Int) async throws -> [Story] {
+    public func searchStories(query: String, order: SearchOrder = .relevance, page: Int) async throws -> [Story] {
+        let html = try await searchHTML(query: query, scope: .stories, order: order, page: page)
+        return SearchStoryParser.parse(html, baseURL: baseURL)
+    }
+
+    public func searchComments(query: String, order: SearchOrder = .relevance, page: Int) async throws -> [SearchComment] {
+        let html = try await searchHTML(query: query, scope: .comments, order: order, page: page)
+        return SearchCommentParser.parse(html, baseURL: baseURL)
+    }
+
+    private func searchHTML(query: String, scope: SearchScope, order: SearchOrder, page: Int) async throws -> String {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return [] }
-        let items = [URLQueryItem(name: "q", value: trimmed), URLQueryItem(name: "what", value: "stories"),
-                     URLQueryItem(name: "order", value: "newest"), URLQueryItem(name: "page", value: String(max(1, page)))]
+        guard !trimmed.isEmpty else { return "" }
+        let items = [URLQueryItem(name: "q", value: trimmed), URLQueryItem(name: "what", value: scope.rawValue),
+                     URLQueryItem(name: "order", value: order.rawValue), URLQueryItem(name: "page", value: String(max(1, page)))]
         let data = try await requestData(["search"], accept: "text/html", query: items)
         guard let html = String(data: data, encoding: .utf8) else { throw LobstersError.decodingFailed }
-        return SearchStoryParser.parse(html, baseURL: baseURL)
+        return html
     }
 
     public func fetchStory(shortID: String) async throws -> Story {

@@ -51,19 +51,30 @@ private struct RootSplitView: View {
         _feed = State(initialValue: FeedViewModel(container: container))
     }
 
+    @State private var targetCommentID: String?
+    @State private var targetCommentRequest: UUID?
     @State private var selectedStory: Story?
     @State private var compactColumn = NavigationSplitViewColumn.sidebar
 
     var body: some View {
         NavigationSplitView(preferredCompactColumn: $compactColumn) {
-            FeedView(model: feed) { story in
+            FeedView(model: feed, openComment: { hit in
+                openThread(hit.storyShortID, commentID: hit.id)
+            }) { story in
+                targetCommentID = nil
+                targetCommentRequest = nil
                 selectedStory = story
                 compactColumn = .detail
             }
         } detail: {
             if let selectedStory {
-                CommentsView(story: selectedStory, container: container)
-                    .id(selectedStory.id)
+                CommentsView(
+                    story: selectedStory,
+                    container: container,
+                    targetCommentID: targetCommentID,
+                    targetCommentRequest: targetCommentRequest
+                )
+                .id(selectedStory.id)
             } else {
                 ContentUnavailableView("Select a story", systemImage: "text.bubble")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -77,18 +88,26 @@ private struct RootSplitView: View {
             profile = nil
             switch link {
             case .story(let id):
-                selectedStory = (feed.stories + container.savedStories).first { $0.id == id } ??
-                    Story(shortID: id, title: "", url: nil,
-                          commentsURL: URL(string: "https://lobste.rs/s/")!.appendingPathComponent(id),
-                          score: 0, commentCount: 0, createdAt: .now, submitter: "", tags: [])
-                compactColumn = .detail
+                openThread(id, commentID: nil)
             case .tag(let tag):
                 selectedStory = nil
+                targetCommentID = nil
+                targetCommentRequest = nil
                 feed.selectTag(tag)
                 compactColumn = .sidebar
             case .user(let username):
                 profile = ProfileRoute(id: username)
             }
         }
+    }
+
+    private func openThread(_ id: String, commentID: String?) {
+        targetCommentID = commentID
+        targetCommentRequest = commentID == nil ? nil : UUID()
+        selectedStory = (feed.stories + container.savedStories).first { $0.id == id } ??
+            Story(shortID: id, title: "", url: nil,
+                  commentsURL: URL(string: "https://lobste.rs/s/")!.appendingPathComponent(id),
+                  score: 0, commentCount: 0, createdAt: .now, submitter: "", tags: [])
+        compactColumn = .detail
     }
 }

@@ -4,7 +4,8 @@ public protocol LobstersServiceProtocol: Sendable {
     func fetchFeed(_ kind: FeedKind, page: Int) async throws -> [Story]
     func fetchTagFeed(tag: String, page: Int) async throws -> [Story]
     func fetchDomainFeed(domain: String, page: Int) async throws -> [Story]
-    func searchStories(query: String, page: Int) async throws -> [Story]
+    func searchComments(query: String, order: SearchOrder, page: Int) async throws -> [SearchComment]
+    func searchStories(query: String, order: SearchOrder, page: Int) async throws -> [Story]
     func fetchStory(shortID: String) async throws -> Story
     func fetchUser(username: String) async throws -> LobstersUser
 }

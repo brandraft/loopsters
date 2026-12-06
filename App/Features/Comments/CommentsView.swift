@@ -16,6 +16,15 @@ struct CommentsView: View {
     @State private var article: ArticleLink?
     @State private var sheet: Sheet?
     @State private var actionError: String?
+    @State private var highlightedCommentID: String?
+    @State private var handledTargetRequest: UUID?
+    @State private var missingTargetNotice = false
+
+    private struct TargetScrollKey: Equatable {
+        let loaded: Bool
+        let targetID: String?
+        let requestID: UUID?
+    }
 
     private enum Sheet: Identifiable {
         case login, profile(String), reply(Comment?)
@@ -28,7 +37,12 @@ struct CommentsView: View {
         }
     }
 
-    init(story: Story, container: AppContainer) {
+    let targetCommentID: String?
+    let targetCommentRequest: UUID?
+
+    init(story: Story, container: AppContainer, targetCommentID: String? = nil, targetCommentRequest: UUID? = nil) {
+        self.targetCommentID = targetCommentID
+        self.targetCommentRequest = targetCommentRequest
         _model = State(initialValue: CommentsViewModel(story: story, container: container))
     }
 
@@ -39,6 +53,12 @@ struct CommentsView: View {
             List {
                 Group {
                     if !model.story.title.isEmpty { storyHeader.buttonStyle(.plain) }
+                    if missingTargetNotice {
+                        Text("Matched comment is hidden or unavailable.")
+                            .font(theme.body(14))
+                            .foregroundStyle(theme.inkSecondary)
+                            .padding(.vertical, 6)
+                    }
                     if let error = model.error {
                         VStack(alignment: .leading) {
                             Text(error)
@@ -51,18 +71,55 @@ struct CommentsView: View {
                     } else if comments.isEmpty {
                         Text("No comments").padding(.vertical)
                     }
-                    ForEach(comments) { comment in
-                        discussionRow(comment)
-                    }
                 }
                 .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
                 .listRowBackground(theme.paper)
                 .listRowSeparator(.hidden)
+
+                ForEach(comments) { comment in
+                    discussionRow(comment)
+                        .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 0, trailing: 16))
+                        .listRowBackground(
+                            ZStack {
+                                theme.paper
+                                if comment.id == highlightedCommentID {
+                                    theme.accent.opacity(0.08)
+                                }
+                            }
+                        )
+                        .listRowSeparator(.hidden)
+                }
             }
             .listStyle(.plain)
             .contentMargins(.top, 16, for: .scrollContent)
             .contentMargins(.bottom, roots.count > 1 ? 64 : 16, for: .scrollContent)
             .scrollContentBackground(.hidden)
+            .task(id: TargetScrollKey(loaded: model.hasLoaded, targetID: targetCommentID, requestID: targetCommentRequest)) {
+                guard let targetID = targetCommentID else {
+                    highlightedCommentID = nil
+                    missingTargetNotice = false
+                    handledTargetRequest = nil
+                    return
+                }
+                guard model.hasLoaded else { return }
+                let request = targetCommentRequest
+                if request != nil && handledTargetRequest == request { return }
+                let currentComments = model.visibleComments
+                guard currentComments.contains(where: { $0.id == targetID }) else {
+                    handledTargetRequest = request
+                    highlightedCommentID = nil
+                    missingTargetNotice = true
+                    return
+                }
+                missingTargetNotice = false
+                highlightedCommentID = targetID
+                try? await Task.sleep(for: .milliseconds(60))
+                guard !Task.isCancelled else { return }
+                handledTargetRequest = request
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) {
+                    proxy.scrollTo(targetID, anchor: .top)
+                }
+            }
             .onScrollPhaseChange { _, phase in
                 if phase == .interacting { lastJump = nil }
             }
@@ -136,7 +193,18 @@ struct CommentsView: View {
             Rectangle().fill(comment.depth == 0 ? theme.ruleStrong : theme.rule)
                 .frame(height: 1 / displayScale)
                 .accessibilityHidden(true)
-            commentRow(comment).padding(.top, comment.depth == 0 ? 12 : 6)
+            if comment.id == highlightedCommentID {
+                HStack(spacing: 4) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.caption2)
+                        .accessibilityHidden(true)
+                    Text("Search match")
+                }
+                .font(theme.mono(12))
+                .foregroundStyle(theme.accent)
+                .padding(.top, 8)
+            }
+            commentRow(comment).padding(.top, comment.id == highlightedCommentID ? 4 : (comment.depth == 0 ? 12 : 6))
         }
         .id(comment.id)
         .onScrollVisibilityChange(threshold: 0.01) { visible in

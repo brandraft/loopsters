@@ -81,9 +81,18 @@ private final class FixtureProtocol: URLProtocol, @unchecked Sendable {
             switch actual {
             case "search":
                 let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+                if let query = items.first(where: { $0.name == "q" })?.value,
+                   query.hasPrefix("route ") {
+                    let route = ["what", "order", "page"].compactMap { name in
+                        items.first(where: { $0.name == name })?.value
+                    }.joined(separator: " ")
+                    if query != "route " + route { status = 400 }
+                    body = route.hasPrefix("comments ") ? commentSearchFixture : Fixtures.search
+                    break
+                }
                 if !items.contains(URLQueryItem(name: "q", value: "C++ & Swift")) ||
                     !items.contains(URLQueryItem(name: "what", value: "stories")) ||
-                    !items.contains(URLQueryItem(name: "order", value: "newest")) ||
+                    !items.contains(URLQueryItem(name: "order", value: "relevance")) ||
                     !url.absoluteString.contains("C%2B%2B") { status = 400 }
                 switch items.first(where: { $0.name == "page" })?.value {
                 case "1": body = Fixtures.search
@@ -249,4 +258,14 @@ func rateLimitStopsSubsequentRequests(name: String, expected: Double) async thro
     let empty = try await api.searchStories(query: "C++ & Swift", page: 2)
     #expect(empty.isEmpty)
     #expect(try await client(expecting: "unused").searchStories(query: "   ", page: 1).isEmpty)
+}
+
+@Test(arguments: SearchOrder.allCases)
+func searchScopeOrderAndPage(order: SearchOrder) async throws {
+    let api = client(expecting: "search")
+    let stories = try await api.searchStories(query: "route stories " + order.rawValue + " 3", order: order, page: 3)
+    #expect(stories.first?.id == "abc123")
+    let comments = try await api.searchComments(query: "route comments " + order.rawValue + " 4", order: order, page: 4)
+    #expect(comments.first?.id == "tx8ad4")
+    #expect(try await client(expecting: "unused").searchComments(query: "  \n ", order: order, page: 1).isEmpty)
 }

@@ -93,9 +93,3 @@ enum SearchStoryParser {
         return stories
     }
 }
-
-private extension HTMLTag {
-    func hasClass(_ name: Substring) -> Bool {
-        attributes["class"]?.split(whereSeparator: \.isWhitespace).contains(name) == true
-    }
-}
