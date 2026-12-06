@@ -258,6 +258,18 @@ public enum CommentBlock: Sendable, Hashable {
     case blockquote([InlineSpan])
     case codeBlock(String)
     case listItem(ordered: Bool, index: Int, spans: [InlineSpan])
+
+    public var plainText: String {
+        switch self {
+        case .codeBlock(let code): code
+        case .blockquote(let spans), .paragraph(let spans), .listItem(_, _, let spans):
+            spans.map { span in
+                switch span {
+                case .text(let text), .code(let text), .strong(let text), .emphasis(let text), .link(let text, _): text
+                }
+            }.joined()
+        }
+    }
 }
 
 public struct AuthSession: Sendable, Hashable, Codable {

@@ -23,7 +23,10 @@ struct FeedView: View {
     @State private var sheet: Sheet?
     let openStory: (Story) -> Void
 
-    init(model: FeedViewModel, openStory: @escaping (Story) -> Void) {
+    let openComment: (SearchComment) -> Void
+
+    init(model: FeedViewModel, openComment: @escaping (SearchComment) -> Void, openStory: @escaping (Story) -> Void) {
+        self.openComment = openComment
         self.model = model
         self.openStory = openStory
     }
@@ -47,7 +50,7 @@ struct FeedView: View {
                     .glassEffect(.regular.interactive(), in: .circle)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Search stories")
+            .accessibilityLabel("Search stories and comments")
             .padding(12)
         }
         .refreshable { await model.refresh() }
@@ -102,7 +105,7 @@ struct FeedView: View {
         .sheet(item: $sheet) { item in
             switch item {
             case .search:
-                SearchSheetView(openStory: openStory, selectTag: model.selectTag, selectDomain: model.selectDomain)
+                SearchSheetView(openStory: openStory, openComment: openComment, selectTag: model.selectTag, selectDomain: model.selectDomain)
             case .login: LoginSheetView()
             case .tags: TagsSheetView { model.selectTag($0) }
             case .settings: SettingsView()

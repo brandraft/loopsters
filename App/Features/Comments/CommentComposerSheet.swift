@@ -54,18 +54,7 @@ struct CommentComposerSheet: View {
         .interactiveDismissDisabled(posting)
     }
 
-    private var quote: String? {
-        guard let context else { return nil }
-        switch context {
-        case .codeBlock(let code): return code
-        case .blockquote(let spans), .paragraph(let spans), .listItem(_, _, let spans):
-            return spans.map { span in
-                switch span {
-                case .text(let text), .code(let text), .strong(let text), .emphasis(let text), .link(let text, _): text
-                }
-            }.joined()
-        }
-    }
+    private var quote: String? { context?.plainText }
 
     private var bodyText: String { draft.trimmingCharacters(in: .whitespacesAndNewlines) }
 

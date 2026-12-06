@@ -15,11 +15,13 @@ public struct CommentHTMLParser: CommentHTMLParsing, Sendable {
 }
 
 struct HTMLTag {
+    let sourceRange: Range<String.Index>
     var name: String
     var closing: Bool
     var attributes: [String: String] = [:]
 
-    init(_ raw: Substring) {
+    init(_ raw: Substring, sourceRange: Range<String.Index>? = nil) {
+        self.sourceRange = sourceRange ?? (raw.startIndex..<raw.endIndex)
         var input = raw.drop(while: \.isWhitespace)
         closing = input.first == "/"
         if closing { input = input.dropFirst() }
@@ -44,6 +46,10 @@ struct HTMLTag {
             }
             attributes[key.lowercased()] = decodeEntities(value)
         }
+    }
+
+    func hasClass(_ name: Substring) -> Bool {
+        attributes["class"]?.split(whereSeparator: \.isWhitespace).contains(name) == true
     }
 }
 
@@ -112,8 +118,9 @@ func scanHTML(_ raw: Substring, text: (Substring) -> Void, tag: (HTMLTag) -> Voi
             text("<")
             break
         }
-        tag(HTMLTag(input[..<closing]))
-        input = input[input.index(after: closing)...]
+        let next = input.index(after: closing)
+        tag(HTMLTag(input[..<closing], sourceRange: opening..<next))
+        input = input[next...]
     }
     text(input)
 }
