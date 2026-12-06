@@ -1,6 +1,25 @@
-# loopsters
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/icon-dark.png">
+    <img src=".github/assets/icon-light.png" width="96" height="96" alt="loopsters app icon">
+  </picture>
+</p>
 
-loopsters is a free and open source, unofficial iOS client for [Lobsters](https://lobste.rs). Built with SwiftUI, it is built as an everyday companion and coffee time scrolling app.
+<h1 align="center">loopsters</h1>
+
+<p align="center">A free and open source, unofficial iOS client for <a href="https://lobste.rs">Lobsters</a>.</p>
+
+<p align="center">
+  <a href="https://apps.apple.com/app/loopsters-for-lobsters/id6842836901">
+    <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" height="44" alt="Download on the App Store">
+  </a>
+</p>
+
+<p align="center">
+  <img src=".github/assets/screenshots.png" width="720" alt="loopsters screens: the story feed, a comment thread, and appearance settings">
+</p>
+
+Built with SwiftUI, loopsters is designed as an everyday companion and coffee time scrolling app.
 
 > loopsters is an independent project and is not affiliated with or endorsed by lobste.rs.
 
@@ -34,5 +53,5 @@ loopsters has no analytics, ads, or third-party tracking. Your device connects d
 ## License
 
 - **Source code:** Licensed under the MIT License. See [`LICENSE`](LICENSE).
-- **Artwork and visual assets:** The app icons under `App/Resources/Assets.xcassets` and the Claw mark in `Packages/LoopstersKit/Sources/LoopstersDesign/ClawMark.swift` are owned by Brandraft. All rights reserved; reuse requires permission and attribution.
+- **Artwork and visual assets:** The app icons under `App/Resources/Assets.xcassets`, the README images under `.github/assets/`, and the Claw mark in `Packages/LoopstersKit/Sources/LoopstersDesign/ClawMark.swift` are owned by Brandraft. All rights reserved; reuse requires permission and attribution.
 - **Bundled fonts:** `Instrument Serif`, `Newsreader`, and `IBM Plex Mono` under `App/Resources/Fonts/` are licensed separately under the SIL Open Font License 1.1.
