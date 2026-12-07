@@ -234,16 +234,12 @@ struct StoryRowView: View {
     private var storyDetails: some View {
         VStack(alignment: .leading, spacing: 0) {
             Button(action: titleOpensArticle ? openLink : openStory) {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
-                    Text(story.title)
-                        .font(theme.body(22, weight: .medium))
-                        .multilineTextAlignment(.leading)
-                    Spacer()
-                    Text("▲ \(score)").font(theme.body(14)).monospacedDigit()
-                        .accessibilityLabel("\(score) points")
-                }
-                .padding(.vertical, 4)
-                .contentShape(Rectangle())
+                Text(story.title)
+                    .font(theme.body(19, weight: .medium))
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
             }
             .foregroundStyle(dimmed ? theme.inkTertiary : theme.ink)
             ScrollView(.horizontal) {
@@ -264,6 +260,7 @@ struct StoryRowView: View {
                     if story.displayDomain != nil { Text("·").accessibilityHidden(true) }
                     metadata
                 }
+                .fixedSize(horizontal: true, vertical: false)
                 VStack(alignment: .leading, spacing: 0) { domain; metadata }
             }
             .font(theme.body(14))
@@ -276,6 +273,7 @@ struct StoryRowView: View {
             Button(action: openLink) {
                 HStack(spacing: 3) {
                     Text(name)
+                        .multilineTextAlignment(.leading)
                     Image(systemName: "arrow.up.right")
                         .font(.caption2)
                         .accessibilityHidden(true)
@@ -287,11 +285,15 @@ struct StoryRowView: View {
     }
 
     private var metadata: some View {
-        Button(action: openStory) {
-            Text("\(story.commentCount) \(story.commentCount == 1 ? "comment" : "comments") · \(RelativeAgeFormatter.string(from: story.createdAt))")
+        let comments = "\(story.commentCount) \(story.commentCount == 1 ? "comment" : "comments")"
+        let points = Text("▲\u{00A0}\(score)").foregroundStyle(dimmed ? theme.inkTertiary : theme.ink)
+        return Button(action: openStory) {
+            Text("\(points) · \(comments) · \(RelativeAgeFormatter.string(from: story.createdAt))")
                 .monospacedDigit()
+                .multilineTextAlignment(.leading)
                 .padding(.vertical, 6)
                 .contentShape(Rectangle())
         }
+        .accessibilityLabel("\(score) \(score == 1 ? "point" : "points"), \(comments), \(story.createdAt.formatted(.relative(presentation: .named)))")
     }
 }

@@ -27,6 +27,10 @@ let package = Package(
         .testTarget(
             name: "LoopstersDataTests",
             dependencies: ["LoopstersData", "LoopstersDomain"]
+        ),
+        .testTarget(
+            name: "LoopstersDesignTests",
+            dependencies: ["LoopstersDesign", "LoopstersDomain"]
         )
     ]
 )
