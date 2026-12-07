@@ -91,7 +91,7 @@ public enum ReadingTextSize: String, Sendable, CaseIterable, Identifiable, Codab
 
     public var delta: Double {
         switch self {
-        case .compact: -1.5
+        case .compact: -2
         case .standard: 0
         case .large: 2
         case .extraLarge: 4

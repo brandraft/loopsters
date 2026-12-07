@@ -17,9 +17,26 @@ public enum LoopstersTypography {
     }
 }
 
+extension LoopstersTheme {
+    private static let minimumFontSize: CGFloat = 11
+
+    func effectiveBodySize(for base: CGFloat) -> CGFloat {
+        let opticalScale: CGFloat = fontFamily == .system ? 0.90 : 1
+        return max(Self.minimumFontSize, (base + textSize.delta) * opticalScale)
+    }
+
+    func effectiveMonoSize(for base: CGFloat) -> CGFloat {
+        max(Self.minimumFontSize, base + textSize.delta)
+    }
+
+    func effectiveDisplaySize(for base: CGFloat) -> CGFloat {
+        fontFamily == .serif ? max(Self.minimumFontSize, base + textSize.delta) : effectiveBodySize(for: base)
+    }
+}
+
 public extension LoopstersTheme {
     func body(_ base: CGFloat, weight: Font.Weight = .regular, italic: Bool = false) -> Font {
-        let size = base + textSize.delta
+        let size = effectiveBodySize(for: base)
         if fontFamily == .serif { return LoopstersTypography.body(size, weight: weight, italic: italic) }
         let font: Font
         if #available(macOS 26, *) {
@@ -31,10 +48,10 @@ public extension LoopstersTheme {
     }
 
     func mono(_ base: CGFloat) -> Font {
-        LoopstersTypography.mono(base + textSize.delta)
+        LoopstersTypography.mono(effectiveMonoSize(for: base))
     }
 
     func display(_ base: CGFloat, italic: Bool = false) -> Font {
-        fontFamily == .serif ? LoopstersTypography.display(base + textSize.delta, italic: italic) : body(base, italic: italic)
+        fontFamily == .serif ? LoopstersTypography.display(effectiveDisplaySize(for: base), italic: italic) : body(base, italic: italic)
     }
 }
